@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { ChevronRight, ArrowRight, Star, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -56,8 +57,8 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="flex justify-end">
-                    <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20">
-                      Search Available Cars
+                    <Button asChild className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20">
+                      <Link href="/fleet">Search Available Cars</Link>
                     </Button>
                   </div>
                 </TabsContent>
@@ -88,8 +89,8 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="flex justify-end">
-                    <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20">
-                      Book Chauffeur
+                    <Button asChild className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20">
+                      <Link href="/booking">Book Chauffeur</Link>
                     </Button>
                   </div>
                 </TabsContent>
@@ -117,10 +118,13 @@ export default function Home() {
             </div>
             <div className="mt-6 md:mt-0">
               <Button
+                asChild
                 variant="outline"
                 className="border-red-500/50 text-red-500 hover:bg-red-500/10 rounded-full flex items-center gap-2"
               >
-                View All Vehicles <ArrowRight className="h-4 w-4" />
+                <Link href="/fleet">
+                  View All Vehicles <ArrowRight className="h-4 w-4" />
+                </Link>
               </Button>
             </div>
           </div>
@@ -149,27 +153,27 @@ export default function Home() {
                 title: "Compact & Economy Cars",
                 description:
                   "Reliable and fuel-efficient vehicles perfect for city driving and everyday transportation needs.",
-                features: ["Toyota Vitz", "Honda Fit", "Mazda Demio", "Hyundai i10"],
+                features: ["Toyota Vitz", "Honda Fit", "Toyota Aqua"],
               },
               {
                 icon: "🚘",
-                title: "Sedans & Family Cars",
+                title: "Mid-SUV/Compact SUV",
                 description:
-                  "Comfortable and spacious sedans ideal for business trips, family outings, and longer journeys.",
-                features: ["Toyota Corolla", "Honda Civic", "Mazda 6", "Hyundai Elantra"],
+                  "Versatile SUVs and crossovers perfect for family trips, business travel, and navigating city roads.",
+                features: ["Toyota Corolla", "Mazda CX-5", "Toyota Vanguard", "Toyota RAV4", "Nissan X-Trail"],
+              },
+              {
+                icon: "🚙",
+                title: "SUVs & Corporate",
+                description:
+                  "Premium SUVs and corporate vehicles perfect for business travel, group transport, and special occasions.",
+                features: ["Toyota Fortuner D4D", "Toyota Fortuner GD6", "Toyota Hilux GD6", "Toyota Coaster", "Baby Quantum"],
               },
               {
                 icon: "👨‍✈️",
                 title: "Chauffeur Services",
                 description: "Sit back and relax with our professional chauffeur services, available for any occasion.",
                 features: ["Airport Transfers", "Corporate Events", "Weddings", "City Tours"],
-              },
-              {
-                icon: "🚙",
-                title: "SUVs & Crossovers",
-                description:
-                  "Versatile SUVs and crossovers perfect for family trips, group travel, and navigating Zimbabwe's diverse terrain.",
-                features: ["Toyota RAV4", "Honda CR-V", "Mazda CX-5", "Hyundai Tucson"],
               },
             ].map((service, index) => (
               <Card
@@ -194,11 +198,14 @@ export default function Home() {
                   </div>
                   <div className="mt-6 pt-6 border-t border-white/5">
                     <Button
+                      asChild
                       variant="ghost"
                       className="w-full justify-between text-red-500 hover:text-red-400 hover:bg-red-500/10 p-0"
                     >
-                      <span>Learn More</span>
-                      <ChevronRight className="h-4 w-4" />
+                      <Link href="/services" className="flex justify-between items-center">
+                        <span>Learn More</span>
+                        <ChevronRight className="h-4 w-4" />
+                      </Link>
                     </Button>
                   </div>
                 </CardContent>
@@ -252,8 +259,8 @@ export default function Home() {
               </div>
 
               <div className="mt-10">
-                <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20">
-                  Learn More About Us
+                <Button asChild className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20">
+                  <Link href="/about">Learn More About Us</Link>
                 </Button>
               </div>
             </div>
@@ -296,15 +303,15 @@ export default function Home() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-3xl font-bold text-white">50+</p>
-                    <p className="text-zinc-500 text-sm">Luxury Vehicles</p>
+                    <p className="text-3xl font-bold text-white">15+</p>
+                    <p className="text-zinc-500 text-sm">Quality Vehicles</p>
                   </div>
                   <div>
-                    <p className="text-3xl font-bold text-white">1000+</p>
+                    <p className="text-3xl font-bold text-white">200+</p>
                     <p className="text-zinc-500 text-sm">Happy Clients</p>
                   </div>
                   <div>
-                    <p className="text-3xl font-bold text-white">10+</p>
+                    <p className="text-3xl font-bold text-white">5+</p>
                     <p className="text-zinc-500 text-sm">Years Experience</p>
                   </div>
                   <div>
@@ -358,11 +365,11 @@ export default function Home() {
               </p>
 
               <div className="flex flex-wrap gap-4">
-                <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20">
-                  Book Your Experience
+                <Button asChild className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20">
+                  <Link href="/booking">Book Your Experience</Link>
                 </Button>
-                <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full">
-                  Contact Us
+                <Button asChild variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full">
+                  <Link href="/contact">Contact Us</Link>
                 </Button>
               </div>
             </div>

@@ -52,13 +52,20 @@ export default function SiteFooter() {
           <div>
             <h3 className="text-lg font-bold mb-6">Quick Links</h3>
             <ul className="space-y-4">
-              {["Home", "About Us", "Our Fleet", "Services", "Contact Us", "FAQs"].map((item, index) => (
+              {[
+                { name: "Home", href: "/" },
+                { name: "About Us", href: "/about" },
+                { name: "Our Fleet", href: "/fleet" },
+                { name: "Services", href: "/services" },
+                { name: "Contact Us", href: "/contact" },
+                { name: "FAQs", href: "/about" }
+              ].map((item, index) => (
                 <li key={index}>
                   <Link
-                    href={item === "Home" ? "/" : `/${item.toLowerCase().replace(" ", "-")}`}
+                    href={item.href}
                     className="text-zinc-400 hover:text-red-500 transition-colors"
                   >
-                    {item}
+                    {item.name}
                   </Link>
                 </li>
               ))}

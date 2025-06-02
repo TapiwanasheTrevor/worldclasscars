@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronRight, Search, Filter, Star, Users, Gauge, Fuel, Calendar, Shield, Zap, Wrench, X } from "lucide-react"
@@ -13,6 +13,33 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 const vehicles = [
   {
     id: 1,
+    name: "Toyota Vitz",
+    category: "compact",
+    brand: "toyota",
+    image: "/images/vitz.jpg",
+    features: {
+      seats: "5",
+      speed: "165 km/h",
+      fuel: "Petrol",
+      engine: "1.0L 3-Cylinder",
+      transmission: "CVT Automatic",
+      year: "2019",
+    },
+    amenities: [
+      "Air Conditioning",
+      "Power Steering",
+      "Electric Windows",
+      "Central Locking",
+      "Audio System",
+      "USB Charging Ports",
+      "Safety Airbags",
+      "Fuel Efficient",
+    ],
+    description: "The Toyota Vitz is a reliable and compact car perfect for city driving. Known for its excellent fuel economy and Toyota's proven reliability.",
+    available: true,
+  },
+  {
+    id: 2,
     name: "Honda Fit",
     category: "compact",
     brand: "honda",
@@ -39,7 +66,7 @@ const vehicles = [
     available: true,
   },
   {
-    id: 2,
+    id: 3,
     name: "Honda Fit Hybrid",
     category: "compact",
     brand: "honda",
@@ -66,7 +93,7 @@ const vehicles = [
     available: true,
   },
   {
-    id: 3,
+    id: 4,
     name: "Toyota Aqua",
     category: "compact",
     brand: "toyota",
@@ -93,9 +120,144 @@ const vehicles = [
     available: true,
   },
   {
-    id: 4,
+    id: 5,
+    name: "Toyota Corolla",
+    category: "mid-suv",
+    brand: "toyota",
+    image: "/images/corrolla.jpg",
+    features: {
+      seats: "5",
+      speed: "180 km/h",
+      fuel: "Petrol",
+      engine: "1.8L 4-Cylinder",
+      transmission: "CVT Automatic",
+      year: "2020",
+    },
+    amenities: [
+      "Air Conditioning",
+      "Power Steering",
+      "Electric Windows",
+      "Central Locking",
+      "Audio System",
+      "USB Charging Ports",
+      "Safety Features",
+      "Comfortable Seating",
+    ],
+    description: "The Toyota Corolla is a reliable sedan perfect for business travel and family trips with excellent comfort and fuel efficiency.",
+    available: true,
+  },
+  {
+    id: 6,
+    name: "Mazda CX-5",
+    category: "mid-suv",
+    brand: "mazda",
+    image: "/images/cx5.webp",
+    features: {
+      seats: "5",
+      speed: "200 km/h",
+      fuel: "Petrol",
+      engine: "2.0L 4-Cylinder",
+      transmission: "6-Speed Automatic",
+      year: "2020",
+    },
+    amenities: [
+      "AWD Capability",
+      "Climate Control",
+      "Leather Seats",
+      "Touchscreen Display",
+      "Reverse Camera",
+      "Cruise Control",
+      "Safety Features",
+      "Premium Audio",
+    ],
+    description: "The Mazda CX-5 offers premium SUV comfort with stylish design. Perfect for family trips and city driving with excellent handling.",
+    available: true,
+  },
+  {
+    id: 7,
+    name: "Toyota Vanguard",
+    category: "mid-suv",
+    brand: "toyota",
+    image: "/hero-slider/img3.jpeg",
+    features: {
+      seats: "7",
+      speed: "190 km/h",
+      fuel: "Petrol",
+      engine: "2.4L 4-Cylinder",
+      transmission: "CVT Automatic",
+      year: "2019",
+    },
+    amenities: [
+      "4WD Capability",
+      "Climate Control",
+      "7 Seater",
+      "Touchscreen Display",
+      "Reverse Camera",
+      "Cruise Control",
+      "Safety Features",
+      "Spacious Interior",
+    ],
+    description: "The Toyota Vanguard is a versatile 7-seater SUV perfect for larger families and group travel with reliable performance.",
+    available: true,
+  },
+  {
+    id: 8,
+    name: "Toyota RAV4",
+    category: "mid-suv",
+    brand: "toyota",
+    image: "/images/rav4.jpg",
+    features: {
+      seats: "5",
+      speed: "190 km/h",
+      fuel: "Petrol",
+      engine: "2.0L 4-Cylinder",
+      transmission: "CVT Automatic",
+      year: "2021",
+    },
+    amenities: [
+      "AWD Capability",
+      "Climate Control",
+      "Touchscreen Display",
+      "Reverse Camera",
+      "Toyota Safety Sense",
+      "Cruise Control",
+      "Premium Interior",
+      "Excellent Ground Clearance",
+    ],
+    description: "The Toyota RAV4 is a popular compact SUV known for its reliability, fuel efficiency, and excellent safety features.",
+    available: true,
+  },
+  {
+    id: 9,
+    name: "Nissan X-Trail",
+    category: "mid-suv",
+    brand: "nissan",
+    image: "/images/xtrail.avif",
+    features: {
+      seats: "7",
+      speed: "190 km/h",
+      fuel: "Petrol",
+      engine: "2.5L 4-Cylinder",
+      transmission: "CVT Automatic",
+      year: "2020",
+    },
+    amenities: [
+      "AWD Capability",
+      "Climate Control",
+      "7 Seater",
+      "Touchscreen Display",
+      "Reverse Camera",
+      "Cruise Control",
+      "Safety Features",
+      "Comfortable Seating",
+    ],
+    description: "The Nissan X-Trail offers spacious 7-seater comfort with advanced features, perfect for family adventures and business travel.",
+    available: true,
+  },
+  {
+    id: 10,
     name: "Mercedes S-Class",
-    category: "sedan",
+    category: "luxury",
     brand: "mercedes",
     image: "/fleet/sclass.avif",
     features: {
@@ -120,9 +282,9 @@ const vehicles = [
     available: true,
   },
   {
-    id: 5,
+    id: 11,
     name: "Toyota Fortuner D4D",
-    category: "suv",
+    category: "corporate",
     brand: "toyota",
     image: "/fleet/toyota-fortuner-d4d.jpeg",
     features: {
@@ -147,9 +309,9 @@ const vehicles = [
     available: true,
   },
   {
-    id: 6,
+    id: 12,
     name: "Toyota Fortuner GD6",
-    category: "suv",
+    category: "corporate",
     brand: "toyota",
     image: "/fleet/toyota-fortuner-gd6.jpeg",
     features: {
@@ -174,9 +336,36 @@ const vehicles = [
     available: true,
   },
   {
-    id: 7,
-    name: "Nissan NP200 (Baby Quantum)",
-    category: "bakkie",
+    id: 13,
+    name: "Toyota Hilux GD6",
+    category: "corporate",
+    brand: "toyota",
+    image: "/images/hilux gd6.webp",
+    features: {
+      seats: "5",
+      speed: "180 km/h",
+      fuel: "Diesel",
+      engine: "2.8L GD6 Turbo Diesel",
+      transmission: "6-Speed Automatic",
+      year: "2020",
+    },
+    amenities: [
+      "4WD Capability",
+      "Load Bed",
+      "Air Conditioning",
+      "Power Steering",
+      "Electric Windows",
+      "Central Locking",
+      "Touchscreen Display",
+      "Tow Bar",
+    ],
+    description: "The Toyota Hilux GD6 is a robust pickup truck perfect for work and adventure. Known for its durability and excellent towing capacity.",
+    available: true,
+  },
+  {
+    id: 14,
+    name: "Baby Quantum",
+    category: "corporate",
     brand: "nissan",
     image: "/fleet/baby-quantum.webp",
     features: {
@@ -201,9 +390,9 @@ const vehicles = [
     available: true,
   },
   {
-    id: 8,
+    id: 15,
     name: "Toyota Coaster",
-    category: "bus",
+    category: "corporate",
     brand: "toyota",
     image: "/fleet/toyota-coaster.jpg",
     features: {
@@ -232,11 +421,63 @@ const vehicles = [
 export default function FleetPage() {
   const [selectedVehicle, setSelectedVehicle] = useState<typeof vehicles[0] | null>(null)
   const [isDetailsOpen, setIsDetailsOpen] = useState(false)
+  const [filters, setFilters] = useState({
+    category: '',
+    brand: '',
+    fuel: '',
+    search: ''
+  })
+  const [filteredVehicles, setFilteredVehicles] = useState(vehicles)
 
   const openVehicleDetails = (vehicle: typeof vehicles[0]) => {
     setSelectedVehicle(vehicle)
     setIsDetailsOpen(true)
   }
+
+  const handleFilterChange = (filterType: string, value: string) => {
+    const newFilters = { ...filters, [filterType]: value }
+    setFilters(newFilters)
+    applyFilters(newFilters)
+  }
+
+  const applyFilters = (currentFilters: typeof filters) => {
+    let filtered = vehicles
+
+    if (currentFilters.category) {
+      filtered = filtered.filter(vehicle => vehicle.category === currentFilters.category)
+    }
+
+    if (currentFilters.brand) {
+      filtered = filtered.filter(vehicle => vehicle.brand === currentFilters.brand)
+    }
+
+    if (currentFilters.fuel) {
+      filtered = filtered.filter(vehicle => 
+        vehicle.features.fuel.toLowerCase() === currentFilters.fuel.toLowerCase()
+      )
+    }
+
+    if (currentFilters.search) {
+      filtered = filtered.filter(vehicle => 
+        vehicle.name.toLowerCase().includes(currentFilters.search.toLowerCase()) ||
+        vehicle.description.toLowerCase().includes(currentFilters.search.toLowerCase()) ||
+        vehicle.amenities.some(amenity => 
+          amenity.toLowerCase().includes(currentFilters.search.toLowerCase())
+        )
+      )
+    }
+
+    setFilteredVehicles(filtered)
+  }
+
+  const clearFilters = () => {
+    setFilters({ category: '', brand: '', fuel: '', search: '' })
+    setFilteredVehicles(vehicles)
+  }
+
+  useEffect(() => {
+    setFilteredVehicles(vehicles)
+  }, [])
 
   return (
     <div className="flex flex-col min-h-screen bg-black">
@@ -278,30 +519,42 @@ export default function FleetPage() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-zinc-400">Vehicle Type</label>
-                  <select className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                  <select 
+                    value={filters.category}
+                    onChange={(e) => handleFilterChange('category', e.target.value)}
+                    className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                  >
                     <option value="">All Types</option>
-                    <option value="compact">Compact Car</option>
-                    <option value="sedan">Sedan</option>
-                    <option value="suv">SUV</option>
-                    <option value="bakkie">Bakkie/Pickup</option>
-                    <option value="bus">Bus/Minibus</option>
+                    <option value="compact">Compact & Economy</option>
+                    <option value="mid-suv">Mid-SUV/Compact SUV</option>
+                    <option value="luxury">Luxury</option>
+                    <option value="corporate">SUVs & Corporate</option>
                   </select>
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-zinc-400">Brand</label>
-                  <select className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                  <select 
+                    value={filters.brand}
+                    onChange={(e) => handleFilterChange('brand', e.target.value)}
+                    className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                  >
                     <option value="">All Brands</option>
                     <option value="toyota">Toyota</option>
                     <option value="honda">Honda</option>
                     <option value="nissan">Nissan</option>
+                    <option value="mazda">Mazda</option>
                     <option value="mercedes">Mercedes-Benz</option>
                   </select>
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-zinc-400">Fuel Type</label>
-                  <select className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                  <select 
+                    value={filters.fuel}
+                    onChange={(e) => handleFilterChange('fuel', e.target.value)}
+                    className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                  >
                     <option value="">All Fuel Types</option>
                     <option value="petrol">Petrol</option>
                     <option value="diesel">Diesel</option>
@@ -315,6 +568,8 @@ export default function FleetPage() {
                     <input
                       type="text"
                       placeholder="Search features..."
+                      value={filters.search}
+                      onChange={(e) => handleFilterChange('search', e.target.value)}
                       className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500 pl-10"
                     />
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
@@ -330,8 +585,12 @@ export default function FleetPage() {
                   <Filter className="h-4 w-4" />
                   Advanced Filters
                 </Button>
-                <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-lg">
-                  Search Vehicles
+                <Button 
+                  onClick={clearFilters}
+                  variant="outline"
+                  className="bg-zinc-800 border-white/10 text-white hover:bg-zinc-700 rounded-lg"
+                >
+                  Clear Filters
                 </Button>
               </div>
             </CardContent>
@@ -352,26 +611,34 @@ export default function FleetPage() {
                   All Vehicles
                 </TabsTrigger>
                 <TabsTrigger value="compact" className="rounded-full px-6 data-[state=active]:bg-red-600">
-                  Compact Cars
+                  Compact & Economy
                 </TabsTrigger>
-                <TabsTrigger value="sedan" className="rounded-full px-6 data-[state=active]:bg-red-600">
-                  Sedans
+                <TabsTrigger value="mid-suv" className="rounded-full px-6 data-[state=active]:bg-red-600">
+                  Mid-SUV/Compact SUV
                 </TabsTrigger>
-                <TabsTrigger value="suv" className="rounded-full px-6 data-[state=active]:bg-red-600">
-                  SUVs
+                <TabsTrigger value="luxury" className="rounded-full px-6 data-[state=active]:bg-red-600">
+                  Luxury
                 </TabsTrigger>
-                <TabsTrigger value="commercial" className="rounded-full px-6 data-[state=active]:bg-red-600">
-                  Commercial
+                <TabsTrigger value="corporate" className="rounded-full px-6 data-[state=active]:bg-red-600">
+                  SUVs & Corporate
                 </TabsTrigger>
               </TabsList>
             </div>
 
             <TabsContent value="all" className="mt-0">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {vehicles.map((vehicle) => (
+                {filteredVehicles.map((vehicle) => (
                   <VehicleCard key={vehicle.id} vehicle={vehicle} onDetailsClick={openVehicleDetails} />
                 ))}
               </div>
+              {filteredVehicles.length === 0 && (
+                <div className="text-center py-12">
+                  <p className="text-zinc-400 text-lg">No vehicles found matching your criteria.</p>
+                  <Button onClick={clearFilters} className="mt-4 bg-red-600 hover:bg-red-700 text-white rounded-lg">
+                    Clear Filters
+                  </Button>
+                </div>
+              )}
             </TabsContent>
 
             <TabsContent value="compact" className="mt-0">
@@ -382,25 +649,25 @@ export default function FleetPage() {
               </div>
             </TabsContent>
 
-            <TabsContent value="sedan" className="mt-0">
+            <TabsContent value="mid-suv" className="mt-0">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {vehicles.filter(v => v.category === 'sedan').map((vehicle) => (
+                {vehicles.filter(v => v.category === 'mid-suv').map((vehicle) => (
                   <VehicleCard key={vehicle.id} vehicle={vehicle} onDetailsClick={openVehicleDetails} />
                 ))}
               </div>
             </TabsContent>
 
-            <TabsContent value="suv" className="mt-0">
+            <TabsContent value="luxury" className="mt-0">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {vehicles.filter(v => v.category === 'suv').map((vehicle) => (
+                {vehicles.filter(v => v.category === 'luxury').map((vehicle) => (
                   <VehicleCard key={vehicle.id} vehicle={vehicle} onDetailsClick={openVehicleDetails} />
                 ))}
               </div>
             </TabsContent>
 
-            <TabsContent value="commercial" className="mt-0">
+            <TabsContent value="corporate" className="mt-0">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {vehicles.filter(v => v.category === 'bakkie' || v.category === 'bus').map((vehicle) => (
+                {vehicles.filter(v => v.category === 'corporate').map((vehicle) => (
                   <VehicleCard key={vehicle.id} vehicle={vehicle} onDetailsClick={openVehicleDetails} />
                 ))}
               </div>
@@ -520,14 +787,15 @@ export default function FleetPage() {
               Browse our extensive fleet and book your ideal car today for a reliable driving experience.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20">
-                Book Now
+              <Button asChild className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20">
+                <Link href="/booking">Book Now</Link>
               </Button>
               <Button
+                asChild
                 variant="outline"
                 className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-lg"
               >
-                Contact Us
+                <Link href="/contact">Contact Us</Link>
               </Button>
             </div>
           </div>
@@ -672,11 +940,10 @@ interface VehicleCardProps {
 function VehicleCard({ vehicle, onDetailsClick }: VehicleCardProps) {
   const getCategoryLabel = (category: string) => {
     switch (category) {
-      case 'compact': return 'Compact'
-      case 'sedan': return 'Sedan'
-      case 'suv': return 'SUV'
-      case 'bakkie': return 'Bakkie'
-      case 'bus': return 'Bus'
+      case 'compact': return 'Compact & Economy'
+      case 'mid-suv': return 'Mid-SUV'
+      case 'luxury': return 'Luxury'
+      case 'corporate': return 'Corporate'
       default: return 'Vehicle'
     }
   }

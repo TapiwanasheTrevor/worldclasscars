@@ -59,8 +59,8 @@ export default function MainNav() {
           ))}
         </nav>
         <div className="flex items-center gap-4">
-          <Button className="hidden md:flex bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-6 shadow-lg shadow-red-700/20">
-            Book Now
+          <Button asChild className="hidden md:flex bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-6 shadow-lg shadow-red-700/20">
+            <Link href="/booking">Book Now</Link>
           </Button>
           <Button
             variant="ghost"
@@ -89,8 +89,8 @@ export default function MainNav() {
                   {link.label}
                 </Link>
               ))}
-              <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full mt-2 shadow-lg shadow-red-700/20">
-                Book Now
+              <Button asChild className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full mt-2 shadow-lg shadow-red-700/20">
+                <Link href="/booking">Book Now</Link>
               </Button>
             </nav>
           </div>

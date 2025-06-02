@@ -1,12 +1,18 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Users, Clock, Award, Shield } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
+import MainNav from "@/components/main-nav"
+import SiteFooter from "@/components/site-footer"
 
 export default function AboutPage() {
   return (
     <div className="flex flex-col min-h-screen bg-black">
+      <MainNav />
+
+      <main className="flex-1">
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 overflow-hidden">
         <div className="absolute inset-0">
@@ -47,9 +53,9 @@ export default function AboutPage() {
               <Badge className="bg-red-500/10 text-red-500 border-red-500/20 mb-4">OUR JOURNEY</Badge>
               <h2 className="text-4xl font-bold text-white mb-6">From Vision to Excellence</h2>
               <p className="text-zinc-400 mb-8">
-                Established in 2013, Worldclass Car Rental began with a simple vision: to provide an unparalleled luxury
-                transportation experience in Zimbabwe. What started as a small fleet of premium vehicles has evolved
-                into the country's most respected luxury car rental service.
+                Established in 2019, Worldclass Car Rental began with a simple vision: to provide reliable and
+                quality transportation solutions in Harare. What started as a small fleet of well-maintained vehicles has grown
+                into one of Harare's trusted car rental services.
               </p>
               <p className="text-zinc-400 mb-8">
                 Our founder, driven by a passion for exceptional service and automotive excellence, recognized a gap in
@@ -59,20 +65,20 @@ export default function AboutPage() {
 
               <div className="grid grid-cols-2 gap-6 mb-8">
                 <div className="bg-zinc-900/50 border border-white/5 rounded-xl p-6">
-                  <div className="text-3xl font-bold text-red-500 mb-2">10+</div>
-                  <div className="text-white font-medium">Years of Excellence</div>
+                  <div className="text-3xl font-bold text-red-500 mb-2">5+</div>
+                  <div className="text-white font-medium">Years of Service</div>
                 </div>
                 <div className="bg-zinc-900/50 border border-white/5 rounded-xl p-6">
-                  <div className="text-3xl font-bold text-red-500 mb-2">50+</div>
-                  <div className="text-white font-medium">Luxury Vehicles</div>
+                  <div className="text-3xl font-bold text-red-500 mb-2">15+</div>
+                  <div className="text-white font-medium">Quality Vehicles</div>
                 </div>
                 <div className="bg-zinc-900/50 border border-white/5 rounded-xl p-6">
-                  <div className="text-3xl font-bold text-red-500 mb-2">1000+</div>
-                  <div className="text-white font-medium">Happy Clients</div>
+                  <div className="text-3xl font-bold text-red-500 mb-2">200+</div>
+                  <div className="text-white font-medium">Satisfied Clients</div>
                 </div>
                 <div className="bg-zinc-900/50 border border-white/5 rounded-xl p-6">
-                  <div className="text-3xl font-bold text-red-500 mb-2">30+</div>
-                  <div className="text-white font-medium">Expert Staff</div>
+                  <div className="text-3xl font-bold text-red-500 mb-2">8+</div>
+                  <div className="text-white font-medium">Dedicated Staff</div>
                 </div>
               </div>
             </div>
@@ -251,19 +257,23 @@ export default function AboutPage() {
               Discover why discerning clients choose Worldclass Car Rental for their premium transportation needs.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20">
-                Book Your Experience
+              <Button asChild className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20">
+                <Link href="/booking">Book Your Experience</Link>
               </Button>
               <Button
+                asChild
                 variant="outline"
                 className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-lg"
               >
-                Contact Our Team
+                <Link href="/contact">Contact Our Team</Link>
               </Button>
             </div>
           </div>
         </div>
       </section>
+      </main>
+
+      <SiteFooter />
     </div>
   )
 }

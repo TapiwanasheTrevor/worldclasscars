@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ChevronRight } from "lucide-react"
 
@@ -75,8 +76,10 @@ export default function HeroSlider() {
                 {slide.description}
               </p>
               <div className="opacity-0 translate-y-10 animate-[fadeIn_1s_ease-out_0.6s_forwards]">
-                <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20 flex items-center gap-2">
-                  {slide.cta} <ChevronRight className="h-5 w-5" />
+                <Button asChild className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20 flex items-center gap-2">
+                  <Link href={slide.cta === "Book Now" ? "/booking" : "/fleet"}>
+                    {slide.cta} <ChevronRight className="h-5 w-5" />
+                  </Link>
                 </Button>
               </div>
             </div>
