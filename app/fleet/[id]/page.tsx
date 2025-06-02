@@ -389,7 +389,6 @@ export default function VehicleDetailPage({ params }: { params: { id: string } }
                         <select className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500">
                           <option>Harare Airport</option>
                           <option>City Center</option>
-                          <option>Victoria Falls</option>
                         </select>
                       </div>
                       <div className="space-y-2">

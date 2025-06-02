@@ -313,7 +313,7 @@ export default function AccountPage() {
                                   <div>
                                     <h4 className="text-sm font-medium text-zinc-500 mb-1">Location</h4>
                                     <p className="text-white">
-                                      {index === 0 ? "Victoria Falls" : index === 1 ? "Harare Airport" : "City Center"}
+                                      {index === 0 ? "Harare Airport" : index === 1 ? "Harare Airport" : "City Center"}
                                     </p>
                                   </div>
                                   <div>
