@@ -20,21 +20,59 @@ import {
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
+import { CommunicationSelector } from "@/components/communication-selector"
 
 function ContactContent() {
   const searchParams = useSearchParams()
   const [selectedVehicle, setSelectedVehicle] = useState("")
-  const [message, setMessage] = useState("")
-  const [subject, setSubject] = useState("General Inquiry")
+  const [showCommunicationSelector, setShowCommunicationSelector] = useState(false)
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    subject: "General Inquiry",
+    message: ""
+  })
 
   useEffect(() => {
     const vehicle = searchParams.get('vehicle')
     if (vehicle) {
       setSelectedVehicle(vehicle)
-      setSubject("Booking Request")
-      setMessage(`I would like to book the ${vehicle}. Please provide me with availability and pricing information.`)
+      const bookingMessage = `I would like to book the ${vehicle}. Please provide me with availability and pricing information.`
+      setFormData(prev => ({
+        ...prev,
+        subject: "Booking Request",
+        message: bookingMessage
+      }))
     }
   }, [searchParams])
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }))
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    
+    // Basic validation
+    if (!formData.fullName || !formData.email || !formData.phone || !formData.message) {
+      alert('Please fill in all required fields.')
+      return
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(formData.email)) {
+      alert('Please enter a valid email address.')
+      return
+    }
+    
+    // Show communication selector
+    setShowCommunicationSelector(true)
+  }
   return (
     <div className="flex flex-col min-h-screen bg-black">
       {/* Hero Section */}
@@ -165,32 +203,41 @@ function ContactContent() {
               <Card className="bg-zinc-900/50 border border-white/10 rounded-xl overflow-hidden shadow-xl">
                 <CardContent className="p-8">
                   <h3 className="text-2xl font-bold text-white mb-6">Send Us a Message</h3>
-                  <form className="space-y-6">
+                  <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-sm font-medium text-zinc-400">Full Name</label>
+                        <label className="text-sm font-medium text-zinc-400">Full Name *</label>
                         <input
                           type="text"
+                          required
                           className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500"
                           placeholder="John Doe"
+                          value={formData.fullName}
+                          onChange={(e) => handleInputChange('fullName', e.target.value)}
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-sm font-medium text-zinc-400">Email Address</label>
+                        <label className="text-sm font-medium text-zinc-400">Email Address *</label>
                         <input
                           type="email"
+                          required
                           className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500"
                           placeholder="john@example.com"
+                          value={formData.email}
+                          onChange={(e) => handleInputChange('email', e.target.value)}
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-zinc-400">Phone Number</label>
+                      <label className="text-sm font-medium text-zinc-400">Phone Number *</label>
                       <input
                         type="tel"
+                        required
                         className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500"
-                        placeholder="+1234567890"
+                        placeholder="+263 77 999 9774"
+                        value={formData.phone}
+                        onChange={(e) => handleInputChange('phone', e.target.value)}
                       />
                     </div>
 
@@ -198,8 +245,8 @@ function ContactContent() {
                       <label className="text-sm font-medium text-zinc-400">Subject</label>
                       <select 
                         className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500"
-                        value={subject}
-                        onChange={(e) => setSubject(e.target.value)}
+                        value={formData.subject}
+                        onChange={(e) => handleInputChange('subject', e.target.value)}
                       >
                         <option>General Inquiry</option>
                         <option>Booking Request</option>
@@ -210,16 +257,20 @@ function ContactContent() {
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-zinc-400">Message</label>
+                      <label className="text-sm font-medium text-zinc-400">Message *</label>
                       <textarea
                         className="w-full bg-zinc-800 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500 min-h-[150px]"
                         placeholder="How can we help you?"
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
+                        required
+                        value={formData.message}
+                        onChange={(e) => handleInputChange('message', e.target.value)}
                       ></textarea>
                     </div>
 
-                    <Button className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-lg shadow-lg shadow-red-700/20 py-6">
+                    <Button 
+                      type="submit"
+                      className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-lg shadow-lg shadow-red-700/20 py-6"
+                    >
                       Send Message
                     </Button>
                   </form>
@@ -345,6 +396,12 @@ function ContactContent() {
           </div>
         </div>
       </section>
+
+      <CommunicationSelector
+        isOpen={showCommunicationSelector}
+        onClose={() => setShowCommunicationSelector(false)}
+        formData={formData}
+      />
     </div>
   )
 }
