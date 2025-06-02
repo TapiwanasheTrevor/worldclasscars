@@ -305,7 +305,10 @@ function ContactContent() {
           </div>
 
           <div className="mt-8 text-center">
-            <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20">
+            <Button 
+              onClick={() => window.open('https://maps.google.com/?q=31+Herbert+Chitepo+Ave,+Belvedere,+Harare,+Zimbabwe', '_blank')}
+              className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20"
+            >
               Get Directions
             </Button>
           </div>
@@ -385,8 +388,11 @@ function ContactContent() {
               Contact us today to book your premium vehicle or inquire about our luxury services.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button className="bg-black hover:bg-zinc-900 text-white rounded-full px-8 py-6 text-lg">Book Now</Button>
+              <Link href="/booking">
+                <Button className="bg-black hover:bg-zinc-900 text-white rounded-full px-8 py-6 text-lg">Book Now</Button>
+              </Link>
               <Button
+                onClick={() => window.open('tel:+263779999774', '_self')}
                 variant="outline"
                 className="border-white text-white hover:bg-white/10 rounded-full px-8 py-6 text-lg"
               >

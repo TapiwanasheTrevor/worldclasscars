@@ -10,7 +10,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import MainNav from "@/components/main-nav"
-import SiteFooter from "@/components/site-footer"
 
 const carCategories = [
   {
@@ -72,7 +71,7 @@ export default function BookingPage() {
 
     const message = `Hi! I'd like to inquire about renting a car:%0A%0ACar Category: ${selectedCategory}%0ACar Model: ${selectedCar}%0APickup Date: ${pickupDate}%0AReturn Date: ${returnDate}%0APickup Location: ${pickupLocation}%0ACustomer Name: ${customerName}%0APhone: ${customerPhone}%0A%0APlease provide pricing and availability. Thank you!`
     
-    const whatsappNumber = '+263777123456' // Replace with actual WhatsApp business number
+    const whatsappNumber = '+263779999774'
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`
     
     window.open(whatsappUrl, '_blank')
@@ -297,8 +296,6 @@ export default function BookingPage() {
           </div>
         </section>
       </main>
-
-      <SiteFooter />
     </div>
   )
 }

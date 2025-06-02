@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import MainNav from "@/components/main-nav"
-import SiteFooter from "@/components/site-footer"
 
 export default function AboutPage() {
   return (
@@ -272,8 +271,6 @@ export default function AboutPage() {
         </div>
       </section>
       </main>
-
-      <SiteFooter />
     </div>
   )
 }

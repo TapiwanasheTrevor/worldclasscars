@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { ChevronRight, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -33,9 +34,11 @@ export default function ServicesPage() {
               At Worldclass Car Rental, we're proud to offer a range of premium services designed to meet your
               transportation needs
             </p>
-            <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20 flex items-center gap-2">
-              Book Now <ChevronRight className="h-5 w-5" />
-            </Button>
+            <Link href="/booking">
+              <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20 flex items-center gap-2">
+                Book Now <ChevronRight className="h-5 w-5" />
+              </Button>
+            </Link>
           </div>
         </div>
 
@@ -251,9 +254,11 @@ export default function ServicesPage() {
 
           <div className="mt-16 text-center">
             <p className="text-zinc-400 mb-6">Ready to get started with your premium rental experience?</p>
-            <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20">
-              Get Your Custom Quote
-            </Button>
+            <Link href="/contact">
+              <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20">
+                Get Your Custom Quote
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -279,9 +284,11 @@ export default function ServicesPage() {
               <p className="text-zinc-400 mb-6">
                 Our dedicated customer service team is ready to assist you with any inquiries you may have.
               </p>
-              <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20">
-                Contact Us
-              </Button>
+              <Link href="/contact">
+                <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20">
+                  Contact Us
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -309,15 +316,19 @@ export default function ServicesPage() {
               Book your reliable vehicle today and discover why we're Zimbabwe's trusted car rental service.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20">
-                Book Now
-              </Button>
-              <Button
-                variant="outline"
-                className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-lg"
-              >
-                Contact Us
-              </Button>
+              <Link href="/booking">
+                <Button className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 py-6 text-lg shadow-lg shadow-red-700/20">
+                  Book Now
+                </Button>
+              </Link>
+              <Link href="/contact">
+                <Button
+                  variant="outline"
+                  className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-lg"
+                >
+                  Contact Us
+                </Button>
+              </Link>
             </div>
           </div>
         </div>

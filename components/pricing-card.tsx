@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Check } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import Link from "next/link"
 
 interface PricingCardProps {
   title: string
@@ -52,15 +53,17 @@ export default function PricingCard({ title, description, features, popular = fa
       </CardContent>
 
       <CardFooter className="pb-8">
-        <Button
-          className={`w-full ${
-            popular
-              ? "bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white"
-              : "bg-zinc-800 hover:bg-zinc-700 text-white"
-          } rounded-full py-6`}
-        >
-          Get Quote
-        </Button>
+        <Link href="/contact" className="w-full">
+          <Button
+            className={`w-full ${
+              popular
+                ? "bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white"
+                : "bg-zinc-800 hover:bg-zinc-700 text-white"
+            } rounded-full py-6`}
+          >
+            Get Quote
+          </Button>
+        </Link>
       </CardFooter>
     </Card>
   )
