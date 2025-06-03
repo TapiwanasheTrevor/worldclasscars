@@ -293,7 +293,7 @@ function ContactContent() {
 
           <div className="rounded-xl overflow-hidden border border-white/10 h-[500px] relative">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.123456789!2d31.0522!3d-17.8292!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1931a4b1234567890%3A0x1234567890abcdef!2s31%20Herbert%20Chitepo%20Ave%2C%20Belvedere%2C%20Harare%2C%20Zimbabwe!5e0!3m2!1sen!2szw!4v1234567890123!5m2!1sen!2szw"
+              src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3689.445998895461!2d31.02617107517507!3d-17.82690998313715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTfCsDQ5JzM2LjkiUyAzMcKwMDEnNDMuNSJF!5e1!3m2!1sen!2szw!4v1748930557548!5m2!1sen!2szw"
               width="100%"
               height="100%"
               style={{ border: 0 }}

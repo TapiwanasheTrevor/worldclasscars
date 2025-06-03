@@ -204,7 +204,7 @@ export default function ServicesPage() {
             <h2 className="text-4xl font-bold text-white mb-6">Our Premium Packages</h2>
             <p className="text-zinc-400">
               Discover our premium rental packages designed to provide exceptional value and service. All packages
-              include comprehensive insurance, unlimited mileage, and 24/7 roadside assistance. Contact us for custom pricing based on your specific needs.
+              include comprehensive insurance, 200km daily mileage limit, and 24/7 roadside assistance. Contact us for custom pricing based on your specific needs.
             </p>
           </div>
 
@@ -214,7 +214,7 @@ export default function ServicesPage() {
               description="Perfect for short trips and business travel"
               features={[
                 "Luxury sedan or equivalent",
-                "Unlimited mileage",
+                "200km daily mileage limit",
                 "Comprehensive insurance",
                 "24/7 roadside assistance",
                 "Free cancellation",
@@ -227,7 +227,7 @@ export default function ServicesPage() {
               description="Ideal for special occasions and weekend getaways"
               features={[
                 "Luxury SUV or sports car",
-                "Unlimited mileage",
+                "200km daily mileage limit",
                 "Comprehensive insurance",
                 "24/7 roadside assistance",
                 "Free cancellation",
@@ -242,7 +242,7 @@ export default function ServicesPage() {
               features={[
                 "Exotic or ultra-luxury vehicle",
                 "Professional chauffeur",
-                "Unlimited mileage",
+                "200km daily mileage limit",
                 "Comprehensive insurance",
                 "24/7 concierge service",
                 "Priority booking",
