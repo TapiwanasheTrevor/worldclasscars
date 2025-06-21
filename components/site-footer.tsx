@@ -97,7 +97,7 @@ export default function SiteFooter() {
             <ul className="space-y-4">
               <li className="flex gap-3">
                 <MapPin className="h-5 w-5 text-red-500 shrink-0" />
-                <span className="text-zinc-400">31 Herbert Chitepo Ave, Belvedere, Harare</span>
+                <span className="text-zinc-400">1 Bertram Road Milton Park Harare</span>
               </li>
               <li className="flex gap-3">
                 <Phone className="h-5 w-5 text-red-500 shrink-0" />

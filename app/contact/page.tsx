@@ -127,7 +127,7 @@ function ContactContent() {
                   </div>
                   <div>
                     <h3 className="text-xl font-medium text-white mb-2">Our Location</h3>
-                    <p className="text-zinc-400">31 Herbert Chitepo Ave, Belvedere, Harare</p>
+                    <p className="text-zinc-400">1 Bertram Road Milton Park Harare</p>
                     <Link href="#map" className="text-red-500 hover:text-red-400 inline-flex items-center gap-2 mt-2">
                       View on Map <ChevronRight className="h-4 w-4" />
                     </Link>
@@ -293,20 +293,20 @@ function ContactContent() {
 
           <div className="rounded-xl overflow-hidden border border-white/10 h-[500px] relative">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3689.445998895461!2d31.02617107517507!3d-17.82690998313715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTfCsDQ5JzM2LjkiUyAzMcKwMDEnNDMuNSJF!5e1!3m2!1sen!2szw!4v1748930557548!5m2!1sen!2szw"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.472918175238!2d31.022153999999997!3d-17.8164521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1931a5a553117091%3A0xfbab7ef40493c78!2s1%20Bertram%20Rd%2C%20Harare!5e0!3m2!1sen!2szw!4v1750487190952!5m2!1sen!2szw"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="World Class Car Rental Location - 31 Herbert Chitepo Ave, Harare, Zimbabwe"
+              title="World Class Car Rental Location - 1 Bertram Road, Harare, Zimbabwe"
             ></iframe>
           </div>
 
           <div className="mt-8 text-center">
-            <Button 
-              onClick={() => window.open('https://maps.google.com/?q=31+Herbert+Chitepo+Ave,+Belvedere,+Harare,+Zimbabwe', '_blank')}
+            <Button
+              onClick={() => window.open('https://maps.google.com/?q=1+Bertram+Road+Milton+Park+Harare+Zimbabwe', '_blank')}
               className="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white rounded-full px-8 shadow-lg shadow-red-700/20"
             >
               Get Directions
